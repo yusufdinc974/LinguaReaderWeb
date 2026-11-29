@@ -22,6 +22,7 @@ export const tr: Copy = {
         download: 'İndir',
         allDownloads: 'Tüm indirmeler',
         note: 'Sürüm {version}. Hesap yok, takip yok.',
+        noteCount: 'Sürüm {version}. {count} kez indirildi. Hesap yok, takip yok.',
         formats: ['PDF', 'EPUB', 'CBZ çizgi roman', 'Taranmış kitaplar', 'Görseller'],
     },
     demo: {
@@ -141,6 +142,7 @@ export const tr: Copy = {
         subtitle: 'Ücretsiz, açık kaynak ve tamamen senin. Yeni sürüm çıktığında kendini günceller.',
         version: 'Sürüm {version}',
         released: '{date} tarihinde yayınlandı',
+        count: 'Şimdiye kadar {count} indirme',
         yours: 'Senin bilgisayarın',
         windows: { name: 'Windows', req: '64 bit, Windows 10 veya 11' },
         mac: { name: 'macOS', req: 'Apple Silicon (M1 ve sonrası)' },

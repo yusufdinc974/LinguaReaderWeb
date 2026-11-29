@@ -88,3 +88,20 @@ export const primaryFile: Record<Platform, FileKind> = { windows: 'setup', mac: 
 export function formatSize(bytes: number): string {
     return `${Math.round(bytes / 1024 / 1024)} MB`;
 }
+
+let downloads: Promise<number | null> | null = null;
+
+/** Total installer downloads across all releases, from /api/downloads. Null until known, or if it can't be fetched. */
+export function useDownloadCount(): number | null {
+    const [count, setCount] = useState<number | null>(null);
+    useEffect(() => {
+        let alive = true;
+        downloads ??= fetch('/api/downloads')
+            .then(r => (r.ok ? r.json() : null))
+            .then((d: { total?: unknown } | null) => (typeof d?.total === 'number' && d.total > 0 ? d.total : null))
+            .catch(() => null);
+        downloads.then(n => { if (alive) setCount(n); });
+        return () => { alive = false; };
+    }, []);
+    return count;
+}

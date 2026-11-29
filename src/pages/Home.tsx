@@ -4,7 +4,7 @@ import ReaderDemo from '../components/ReaderDemo';
 import Download from '../components/Download';
 import Shot from '../components/Shot';
 import { fill, useI18n } from '../lib/i18n';
-import { REPO, detectPlatform, primaryFile, useRelease } from '../lib/release';
+import { REPO, detectPlatform, primaryFile, useDownloadCount, useRelease } from '../lib/release';
 
 const rowShots: Array<{ src: string; dark?: string }> = [
     { src: '/screens/reader.png' },
@@ -14,8 +14,9 @@ const rowShots: Array<{ src: string; dark?: string }> = [
 ];
 
 export default function Home() {
-    const { t } = useI18n();
+    const { t, lang } = useI18n();
     const release = useRelease();
+    const downloads = useDownloadCount();
     const mine = detectPlatform();
     const osName = mine ? t.download[mine].name : null;
 
@@ -40,7 +41,9 @@ export default function Home() {
                         )}
                         <Link to="/#download" className="btn btn-outline btn-lg">{t.hero.allDownloads}</Link>
                     </div>
-                    <p className="faint hero-note">{fill(t.hero.note, { version: release.version })}</p>
+                    <p className="faint hero-note">{downloads
+                        ? fill(t.hero.noteCount, { version: release.version, count: downloads.toLocaleString(lang === 'tr' ? 'tr-TR' : 'en-US') })
+                        : fill(t.hero.note, { version: release.version })}</p>
 
                     <ReaderDemo />
 
