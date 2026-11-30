@@ -1,6 +1,6 @@
 import { Download as DownloadIcon, ExternalLink } from 'lucide-react';
 import { fill, useI18n } from '../lib/i18n';
-import { REPO, detectPlatform, formatSize, useRelease, type FileKind, type Platform } from '../lib/release';
+import { REPO, detectPlatform, formatSize, useDownloadCount, useRelease, type FileKind, type Platform } from '../lib/release';
 
 const platforms: Array<{ id: Platform; files: FileKind[] }> = [
     { id: 'windows', files: ['setup', 'portable'] },
@@ -11,6 +11,7 @@ const platforms: Array<{ id: Platform; files: FileKind[] }> = [
 export default function Download() {
     const { t, lang } = useI18n();
     const release = useRelease();
+    const downloads = useDownloadCount();
     const mine = detectPlatform();
     const d = t.download;
 
@@ -28,6 +29,7 @@ export default function Download() {
                     <p className="muted release-line">
                         <strong>{fill(d.version, { version: release.version })}</strong>
                         {date && <>, {fill(d.released, { date })}</>}
+                        {downloads && <> · {fill(d.count, { count: downloads.toLocaleString(lang === 'tr' ? 'tr-TR' : 'en-US') })}</>}
                     </p>
                 </header>
 

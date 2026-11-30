@@ -20,6 +20,7 @@ export const en = {
         download: 'Download',
         allDownloads: 'All downloads',
         note: 'Version {version}. No account, no tracking.',
+        noteCount: 'Version {version}. Downloaded {count} times. No account, no tracking.',
         formats: ['PDF', 'EPUB', 'CBZ comics', 'Scanned books', 'Images'],
     },
     demo: {
@@ -139,6 +140,7 @@ export const en = {
         subtitle: 'Free, open source, and yours to keep. It updates itself when a new version is out.',
         version: 'Version {version}',
         released: 'released {date}',
+        count: '{count} downloads so far',
         yours: 'Your computer',
         windows: { name: 'Windows', req: '64-bit, Windows 10 or 11' },
         mac: { name: 'macOS', req: 'Apple Silicon (M1 and later)' },
